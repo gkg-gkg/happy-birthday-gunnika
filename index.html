@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1a0b2e" />
+  <title>Happy 16th Birthday, Gunnika! 🎉</title>
+  <meta name="description" content="A little interactive gift to wish Gunnika a very happy 16th birthday." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>"
+  />
+</head>
+<body>
+  <!-- Confetti lives on top of everything -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Decorative floating background blobs -->
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+
+  <!-- ============ OPENING GATE (the "gift") ============ -->
+  <div id="gate" class="gate">
+    <div class="gate-inner">
+      <p class="gate-eyebrow">A little something for you…</p>
+      <button id="giftbox" class="giftbox" aria-label="Open your surprise">
+        <span class="gift-lid"></span>
+        <span class="gift-box"></span>
+        <span class="gift-ribbon-v"></span>
+        <span class="gift-bow"></span>
+      </button>
+      <h1 class="gate-name">Gunnika</h1>
+      <p class="gate-hint">Tap the gift to open your surprise 🎁</p>
+    </div>
+  </div>
+
+  <!-- ============ MUSIC TOGGLE ============ -->
+  <button id="music-toggle" class="music-toggle" aria-label="Play or pause birthday music" title="Birthday music">
+    <span class="music-icon">♪</span>
+    <span class="music-bars"><i></i><i></i><i></i><i></i></span>
+  </button>
+
+  <!-- ============ THE SITE ============ -->
+  <main id="site" class="site">
+    <!-- ---------- HERO ---------- -->
+    <section class="hero" id="hero">
+      <div class="balloon-layer" id="balloon-layer" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <p class="eyebrow">✨ It's your day ✨</p>
+        <h1 class="hero-title">
+          Happy
+          <span class="age" id="age" aria-label="16th">
+            <span class="age-num" id="age-num">16</span><span class="age-th">th</span>
+          </span>
+          Birthday
+        </h1>
+        <h2 class="hero-name">Gunnika</h2>
+        <p class="hero-sub">Sweet sixteen and shining bright 💫</p>
+        <button class="btn celebrate" id="celebrate-btn">🎉 Celebrate!</button>
+        <p class="hero-tip">psst — pop the balloons 🎈</p>
+      </div>
+
+      <a class="scroll-hint" href="#cake" aria-label="Scroll down">
+        <span>make a wish</span>
+        <span class="chev">⌄</span>
+      </a>
+    </section>
+
+    <!-- ---------- CAKE ---------- -->
+    <section class="cake-section" id="cake">
+      <h2 class="section-title">Make a wish 🌟</h2>
+      <p class="section-sub" id="cake-sub">Click the candles to blow them out…</p>
+
+      <div class="cake-wrap">
+        <div class="cake">
+          <div class="candles" id="candles"></div>
+          <div class="tier tier-top">
+            <span class="drip d1"></span><span class="drip d2"></span>
+            <span class="drip d3"></span><span class="drip d4"></span>
+          </div>
+          <div class="tier tier-bottom">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <div class="plate"></div>
+        </div>
+      </div>
+
+      <p class="wish-msg" id="wish-msg" aria-live="polite"></p>
+      <button class="btn ghost" id="relight-btn" hidden>Relight the candles 🔥</button>
+    </section>
+
+    <!-- ---------- LETTER ---------- -->
+    <section class="letter-section" id="letter">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your letter">
+        <div class="env-flap"></div>
+        <div class="env-body"></div>
+        <div class="env-heart">💌</div>
+        <p class="env-hint">A letter for you — tap to open</p>
+      </div>
+
+      <article class="letter-card" id="letter-card" aria-hidden="true">
+        <div class="letter-paper">
+          <p class="l-greeting" style="--i:0">Happy birthday Gunnika,</p>
+          <p style="--i:1">
+            I hope the next two years are especially successful, they will be the
+            most important years of your life. Work hard and study hard, and the
+            effort will pay off for the rest of your life. Your next step is to get
+            into a good university and choose a solid course. Be diligent, stay
+            curious, and listen to those older than you, people who have already
+            walked your path and are willing to offer advice on any challenges you
+            face. Keep this in mind and approach the next two years with humility,
+            eagerness to learn, and, most importantly, curiosity.
+          </p>
+          <p style="--i:2">Happy birthday!</p>
+          <p class="l-signoff" style="--i:3">Love u sis</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ---------- FOOTER ---------- -->
+    <footer class="footer">
+      <p>Made with 💜 for the best little sister · Happy 16th, Gunnika</p>
+    </footer>
+  </main>
+
+  <script src="assets/js/confetti.js"></script>
+  <script src="assets/js/audio.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
